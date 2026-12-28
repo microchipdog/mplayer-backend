@@ -1,9 +1,12 @@
-package com.microchipdog.mplayer.playback.model;
+package com.microchipdog.mplayer.integration.yt.mplayer.playback.model;
 
 import java.util.ArrayList;
 import java.util.List;
 
 import org.junit.jupiter.api.Test;
+
+import com.microchipdog.mplayer.playback.model.QueuedTrack;
+import com.microchipdog.mplayer.playback.model.TrackQueue;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
