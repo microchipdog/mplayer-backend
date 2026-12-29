@@ -1,36 +1,44 @@
 package com.microchipdog.mplayer.catalog.model;
 
+import java.util.HashSet;
+import java.util.Set;
 import java.util.UUID;
 
 import jakarta.persistence.Entity;
-import jakarta.persistence.EnumType;
-import jakarta.persistence.Enumerated;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.Id;
+import jakarta.persistence.ManyToMany;
+import jakarta.persistence.OneToMany;
 
 @Entity
 public class Track {
     @Id
     @GeneratedValue
     private UUID id;
-    private int externalId;
     
-    @Enumerated(EnumType.STRING)
-    private Provider provider;
-    
+    @OneToMany(mappedBy = "track")
+    private Set<TrackSource> sources = new HashSet<>();
+
     private String title;
-    private String artist;
+
+    @ManyToMany
+    private Set<Artist> artists = new HashSet<>();
+
     private int duration;
     private String artUrl;
 
     protected Track() {
+
     }
 
-    public Track(int externalId, Provider provider, String title, String artist, int duration, String artUrl) {
-        this.externalId = externalId;
-        this.provider = provider;
+    public Track(Set<TrackSource> sources, String title, Set<Artist> artists, int duration, String artUrl) {
+        this.sources = sources = new HashSet<>(sources);
+        for (TrackSource source : sources) {
+            addSource(source);
+        }
+        
         this.title = title;
-        this.artist = artist;
+        this.artists = artists = new HashSet<>(artists);
         this.duration = duration;
         this.artUrl = artUrl;
     }
@@ -39,20 +47,17 @@ public class Track {
         return id;
     }
 
-    public int getExternalId() {
-        return externalId;
+    public Set<TrackSource> getSources() {
+        return sources;
     }
 
-    public void setExternalId(int externalId) {
-        this.externalId = externalId;
+    public void addSource(TrackSource source) {
+        this.sources.add(source);
+        source.setTrack(this);
     }
 
-    public Provider getProvider() {
-        return provider;
-    }
-
-    public void setProvider(Provider provider) {
-        this.provider = provider;
+    public void setSources(Set<TrackSource> sources) {
+        this.sources = sources;
     }
 
     public String getTitle() {
@@ -63,12 +68,16 @@ public class Track {
         this.title = title;
     }
 
-    public String getArtist() {
-        return artist;
+    public Set<Artist> getArtists() {
+        return artists;
     }
 
-    public void setArtist(String artist) {
-        this.artist = artist;
+    public void addArtist(Artist artist) {
+        this.artists.add(artist);
+    }
+
+    public void setArtists(Set<Artist> artists) {
+        this.artists = artists;
     }
 
     public int getDuration() {

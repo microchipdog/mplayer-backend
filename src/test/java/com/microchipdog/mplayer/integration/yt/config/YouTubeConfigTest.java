@@ -1,10 +1,9 @@
-package com.microchipdog.mplayer.integration.yt.mplayer.integration.yt.config;
+package com.microchipdog.mplayer.integration.yt.config;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.test.web.client.MockRestServiceServer;
 import org.springframework.web.client.RestClient;
 
-import com.microchipdog.mplayer.integration.yt.config.YouTubeConfig;
 
 import static org.springframework.test.web.client.match.MockRestRequestMatchers.header;
 import static org.springframework.test.web.client.match.MockRestRequestMatchers.requestTo;

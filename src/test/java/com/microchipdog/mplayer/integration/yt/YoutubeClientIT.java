@@ -1,4 +1,4 @@
-package com.microchipdog.mplayer.integration.yt.mplayer.integration.yt;
+package com.microchipdog.mplayer.integration.yt;
 
 import java.util.List;
 
@@ -7,7 +7,6 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.restclient.autoconfigure.RestClientAutoConfiguration;
 import org.springframework.boot.test.context.SpringBootTest;
 
-import com.microchipdog.mplayer.integration.yt.YoutubeClient;
 import com.microchipdog.mplayer.integration.yt.config.YouTubeConfig;
 import com.microchipdog.mplayer.integration.yt.model.search.YoutubeSearchItem;
 import com.microchipdog.mplayer.integration.yt.model.search.YoutubeSearchResponse;

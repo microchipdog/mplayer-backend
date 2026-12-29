@@ -1,4 +1,4 @@
-package com.microchipdog.mplayer.integration.yt.mplayer.integration.yt;
+package com.microchipdog.mplayer.integration.yt;
 
 import java.time.Duration;
 import java.util.Collections;
@@ -9,11 +9,12 @@ import org.springframework.http.MediaType;
 import org.springframework.test.web.client.MockRestServiceServer;
 import org.springframework.web.client.RestClient;
 
-import com.microchipdog.mplayer.integration.yt.YoutubeClient;
+import com.microchipdog.mplayer.integration.yt.model.search.YoutubeSearchResponse;
 import com.microchipdog.mplayer.integration.yt.model.video.YoutubeVideoResponse;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
+import static org.springframework.test.web.client.match.MockRestRequestMatchers.queryParam;
 import static org.springframework.test.web.client.match.MockRestRequestMatchers.requestTo;
 import static org.springframework.test.web.client.response.MockRestResponseCreators.withSuccess;
 
@@ -21,6 +22,19 @@ class YoutubeClientTest {
     private final RestClient.Builder builder = RestClient.builder().baseUrl("https://example.com/v3");
     private final MockRestServiceServer server = MockRestServiceServer.bindTo(builder).build();
     private final YoutubeClient client = new YoutubeClient(builder.build());
+
+    @Test
+    void search_validQuery_returnsVideoId() {
+        server.expect(queryParam("q", "test"))
+            .andRespond(withSuccess("""
+                {"items":[{"id":{"videoId":"abc"}}]}
+                """, MediaType.APPLICATION_JSON));
+
+        YoutubeSearchResponse response = client.search("test");
+
+        assertThat(response.items().getFirst().id().videoId()).isEqualTo("abc");
+        server.verify();
+    }
 
     @Test
     void getVideos_multipleIds_fetchesVideosInOneRequest() {
