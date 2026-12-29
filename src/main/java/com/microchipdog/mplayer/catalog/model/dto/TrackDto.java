@@ -1,26 +1,33 @@
 package com.microchipdog.mplayer.catalog.model.dto;
 
+import java.util.Set;
 import java.util.UUID;
+import java.util.stream.Collectors;
 
-import com.microchipdog.mplayer.catalog.model.Provider;
 import com.microchipdog.mplayer.catalog.model.Track;
 
 public record TrackDto(
     UUID id,
-    int externalId,
-    Provider provider,
+    Set<TrackSourceDto> sources,
     String title,
-    String artist,
+    Set<ArtistDto> artists,
     int duration,
     String artUrl
 ) {
     public TrackDto(Track track) {
         this(
             track.getId(),
-            track.getExternalId(),
-            track.getProvider(),
+
+            track.getSources().stream()
+            .map(TrackSourceDto::new)
+            .collect(Collectors.toSet()),
+            
             track.getTitle(),
-            track.getArtist(),
+            
+            track.getArtists().stream()
+            .map(ArtistDto::new)
+            .collect(Collectors.toSet()),
+            
             track.getDuration(),
             track.getArtUrl()
         );
